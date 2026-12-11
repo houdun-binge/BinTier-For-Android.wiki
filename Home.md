@@ -4,7 +4,7 @@
 
 桌面端：[BinTier](https://github.com/houdun-binge/bintier)。两端共用同一套网络配置与 `bin://` 邀请链接，可以互相导入。
 
-![首页](images/android-home.png)
+![首页](https://raw.githubusercontent.com/houdun-binge/BinTier-For-Android/master/docs/screenshots/android-home.png)
 
 ## 从这里开始
 
