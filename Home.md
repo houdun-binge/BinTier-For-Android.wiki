@@ -17,6 +17,15 @@
 
 ## 一分钟了解
 
+## 下载
+
+| 渠道 | 地址 |
+| --- | --- |
+| GitHub | https://github.com/houdun-binge/BinTier-For-Android/releases |
+| Gitee | https://gitee.com/Ru_Liu/BinTier-For-Android/releases |
+
+当前版本 v1.0.0。设置页的「检查更新」会同时查这两个源，取版本更高的那条并直接下载安装。
+
 - **组网方式**：EasyTier 内核跑在 App 进程内，TUN 设备由系统 `VpnService` 交出，不需要 root
 - **流量范围**：默认只接管组网网段（例如 `10.126.126.x`），其它上网流量照旧走运营商
 - **隐私**：没有账号、没有遥测；网络配置与密钥用 Android Keystore 加密存在本机
