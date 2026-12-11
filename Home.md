@@ -4,7 +4,7 @@
 
 桌面端：[BinTier](https://github.com/houdun-binge/bintier)。两端共用同一套网络配置与 `bin://` 邀请链接，可以互相导入。
 
-![首页](images/android-home.png)
+<img src="images/android-home.png" width="300" alt="首页">
 
 ## 从这里开始
 
@@ -38,3 +38,4 @@
 - 临时把手机加入公司内网排查问题
 
 不适合的场景：需要全局代理、需要多人账号体系与网络级 ACL；这些不在当前范围内。
+
