@@ -48,4 +48,8 @@
 - 临时把手机加入公司内网排查问题
 
 不适合的场景：需要全局代理、需要多人账号体系与网络级 ACL；这些不在当前范围内。
+## 许可
 
+本项目以 [Apache-2.0](https://github.com/houdun-binge/BinTier-For-Android/blob/master/LICENSE) 发布，含显式专利授权条款。
+
+分发包里捆绑的 EasyTier 内核、ZXing、AndroidX / Compose 等组件遵循各自上游许可证，见 [THIRD-PARTY-NOTICES](https://github.com/houdun-binge/BinTier-For-Android/blob/master/THIRD-PARTY-NOTICES.md)。
