@@ -1,55 +1,81 @@
-# BinTier For Android
+# BinTier For Android — English Wiki
 
-把手机接进你自己的虚拟内网。和家里的电脑、公司的服务器处在同一网段，不需要公网 IP，也不经过第三方服务商中转。
+**English** | [简体中文](首页)
 
-桌面端：[BinTier](https://github.com/houdun-binge/bintier)。两端共用同一套网络配置与 `bin://` 邀请链接，可以互相导入。
+Put your phone on your own virtual private network. It shares a subnet with your home computer and office servers — no public IP and no third-party relay provider required.
 
-<img src="https://gitee.com/Ru_Liu/BinTier-For-Android/raw/master/docs/screenshots/android-home.png" width="240" alt="首页">
+The desktop companion is [BinTier](https://github.com/houdun-binge/bintier). Both sides share the same network configuration and `bin://` invite links, so instances can be imported across platforms.
 
-## 从这里开始
+**Language note:** the app interface is Simplified Chinese. This wiki translates screen names and quotes the original labels where useful.
 
-| 页面 | 内容 |
+![Home screen](images/android-home.png)
+
+**Current version:** v1.0.1 · **Requires:** Android 8.0 (API 26)+, arm64 · **License:** Apache-2.0
+
+## Start here
+
+| Page | What it covers |
 | --- | --- |
-| [快速开始](快速开始) | 从零连上第一张网：导入、扫码、授权、连接 |
-| [功能说明](功能说明) | 五个标签页各自能做什么，截图对照 |
-| [构建与发布](构建与发布) | 本地出包、CI、签名与后续更新计划 |
-| [常见问题](常见问题) | 连不上、扫码失败、后台掉线、权限被拦 |
-| [设计与体验](设计与体验) | 视觉规范、状态表达、交互反馈的取舍 |
-| [隐私与安全](隐私与安全) | 数据存哪、用了哪些权限、会连哪些地址 |
+| [Getting Started](Getting-Started) | From zero to your first connected network: install, import, consent, connect |
+| [Features](Features) | What each of the five tabs does, with screenshots |
+| [Configuration Reference](Configuration) | Invite links, TOML fields, the instance editor and every advanced flag |
+| [Architecture](Architecture) | How the VpnService, JNI layer and EasyTier kernel fit together |
+| [Design](Design) | Visual tokens, status language and interaction rules |
+| [Privacy and Security](Privacy-and-Security) | Where data lives, which permissions are used, what leaves the device |
+| [Building and Releases](Building-and-Releases) | Local builds, CI, kernel cross-compilation, signing and publishing |
+| [FAQ](FAQ) | Connection failures, background kills, permissions, upgrades |
 
-## 一分钟了解
+The Simplified Chinese wiki: [简体中文首页](https://github.com/houdun-binge/BinTier-For-Android/wiki/%E9%A6%96%E9%A1%B5) · [Gitee](https://gitee.com/Ru_Liu/BinTier-For-Android/wiki).
 
-**一个开关，不是一堆参数。** 打开就是一个大按钮和当前网络，连上之后首页只多两行：速率和在线设备数。
+## One-minute overview
 
-**只接管该接管的那一段。** 只把内网地址交给 TUN，其它流量照旧走运营商；想更省心可以用「分应用代理」。
+**One switch, not a pile of knobs.** The home screen shows a big connect button and the current network. Once connected it adds only throughput and the online device count.
 
-**看得见发生了什么。** 设备与中继分开列，延迟、丢包、隧道类型一眼可见；流量曲线和内核事件实时刷新。
+**It only takes over the mesh range.** Only private addresses go through the TUN device; other traffic keeps using the carrier. “Per-app proxy” narrows it further.
 
-**没有账号，没有遥测。** 配置和密钥用 Android Keystore 加密留在本机，密钥不出安全芯片。
+**You can see what is happening.** Devices and relays are listed separately, with latency, loss and tunnel type. Traffic charts and kernel events refresh live.
 
-## 下载
+**No account, no telemetry.** Configurations and keys are encrypted with the Android Keystore and stay on the device.
 
-| 渠道 | 地址 |
+## Download
+
+| Channel | Address |
 | --- | --- |
 | GitHub | https://github.com/houdun-binge/BinTier-For-Android/releases |
 | Gitee | https://gitee.com/Ru_Liu/BinTier-For-Android/releases |
 
-当前版本 v1.0.0。设置页的「检查更新」会同时查这两个源，取版本更高的那条并直接下载安装。
+“Check for updates” in Settings queries both channels, prefers a release with an attached APK and then the higher version, and downloads it in the app.
 
-- **组网方式**：EasyTier 内核跑在 App 进程内，TUN 设备由系统 `VpnService` 交出，不需要 root
-- **流量范围**：默认只接管组网网段（例如 `10.126.126.x`），其它上网流量照旧走运营商
-- **隐私**：没有账号、没有遥测；网络配置与密钥用 Android Keystore 加密存在本机
-- **权限**：首次连接会弹系统 VPN 授权；分应用代理需要读取已安装应用列表；扫码需要相机
+- **Mesh implementation**: the EasyTier kernel runs inside the app process; the TUN device is provided by the system `VpnService`. No root.
+- **Traffic scope**: by default only the mesh subnet (for example `10.126.126.x`); everything else keeps using the carrier.
+- **Privacy**: no account, no telemetry. Network configurations and keys are encrypted with the Android Keystore.
+- **Permissions**: VPN consent on the first connection; the installed-app list for per-app proxy; the camera for QR scanning.
 
-## 适用场景
+## What's new in 1.0.1
 
-- 在外面访问家里的 NAS、路由器、开发机
-- 团队几台机器组一个内网，互相 SSH / RDP / 访问共享目录
-- 临时把手机加入公司内网排查问题
+- **Dark theme** with three modes: follow system, light and dark. The dark palette uses a dark-gray background (`#121316`) instead of pure black.
+- **New launcher icon**: a stacked-layer artwork with an adaptive gradient background.
+- **Stability and security fixes**: connecting no longer triggers a reconnect loop when the VPN becomes the system default network; external `bin://` invites always require explicit confirmation before import; saving an edited instance no longer drops its listener ports.
 
-不适合的场景：需要全局代理、需要多人账号体系与网络级 ACL；这些不在当前范围内。
-## 许可
+> The 1.0.1 release uses a new signing key. If you are upgrading from 1.0.0, uninstall the old app first; local configurations will be erased. See [FAQ](FAQ#signature-mismatch-when-upgrading).
 
-本项目以 [Apache-2.0](https://github.com/houdun-binge/BinTier-For-Android/blob/master/LICENSE) 发布，含显式专利授权条款。
+## Use cases
 
-分发包里捆绑的 EasyTier 内核、ZXing、AndroidX / Compose 等组件遵循各自上游许可证，见 [THIRD-PARTY-NOTICES](https://github.com/houdun-binge/BinTier-For-Android/blob/master/THIRD-PARTY-NOTICES.md)。
+- Reach the NAS, router or dev machine at home while away
+- Mesh a few team machines together for SSH / RDP / shared folders
+- Temporarily put a phone on the office network for troubleshooting
+
+Not a good fit: full-tunnel proxying, multi-user account systems or network-level ACLs. Those are outside the current scope.
+
+## Roadmap
+
+- [ ] Diagnostic bundle export (logs and state in one archive)
+- [ ] Connect on boot
+- [ ] Per-member invites and QR codes
+- [ ] Cross-platform configuration export and import
+
+## License
+
+Released under [Apache-2.0](https://github.com/houdun-binge/BinTier-For-Android/blob/master/LICENSE), including an explicit patent grant.
+
+Bundled components (EasyTier kernel, ZXing, AndroidX / Compose, etc.) follow their upstream licenses; see [THIRD-PARTY-NOTICES](https://github.com/houdun-binge/BinTier-For-Android/blob/master/THIRD-PARTY-NOTICES.md).
